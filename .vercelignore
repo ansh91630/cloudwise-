@@ -1,2 +1,3 @@
-# Keep demo video binary out of Vercel serverless bundle (hosted in GitHub repo)
+# Keep demo video & rendered arch PNG out of Vercel serverless bundle (hosted in GitHub repo)
 docs/cloudwise-demo.mp4
+docs/architecture.png

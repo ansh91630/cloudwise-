@@ -40,22 +40,22 @@ Standalone Mermaid source (ready to paste into [mermaid.live](https://mermaid.li
 flowchart LR
   User["Browser / Student / Evaluator"]
 
-  subgraph Vercel["Vercel Hobby (Serverless PaaS — Zero Cost, No Card)"]
-    UI["Next.js App Router UI\n/, /scenarios, /scenario/[id],\n/compare, /how-we-decide"]
-    Health["GET /health\n(force-dynamic, no-store)"]
-    Estimate["POST /api/estimate\n(Validation + Pure Calculations)"]
-    ScenariosAPI["/api/scenarios & /[id]\n(GET, POST, DELETE)"]
-    AiAPI["POST /api/parse-workload\n(Optional Bonus Helper)"]
+  subgraph Vercel["Vercel Hobby (Serverless PaaS - Free, No Card)"]
+    UI["Next.js App Router UI<br/>Advisor, Scenarios, Compare, How We Decide"]
+    Health["GET /health<br/>(force-dynamic, no-store)"]
+    Estimate["POST /api/estimate<br/>(Validation + Pure Calculations)"]
+    ScenariosAPI["/api/scenarios<br/>(GET, POST, DELETE)"]
+    AiAPI["POST /api/parse-workload<br/>(Optional Bonus Helper)"]
   end
 
   subgraph Config["Shared Single Source of Truth"]
-    Rates["config/rates.ts\nRates & Assumption Flags"]
-    Rules["lib/rules.ts\nOrdered Decision Rules"]
+    Rates["config/rates.ts<br/>Rates and Assumption Flags"]
+    Rules["lib/rules.ts<br/>Ordered Decision Rules"]
   end
 
-  Neon[("Neon Postgres\n(Serverless DBaaS Free Tier)\nscenarios table (JSONB)")]
-  LLM["Optional Free AI API\n(Groq or Gemini Studio)\nOnly if key is configured"]
-  PDF["Client-Side jsPDF\nPDF Scenario Export"]
+  Neon[("Neon Postgres<br/>(Free DBaaS - JSONB scenarios)")]
+  LLM["Optional Free AI API<br/>(Groq or Gemini Studio)"]
+  PDF["Client-Side jsPDF<br/>PDF Scenario Export"]
 
   User -->|HTTPS| UI
   User -->|GET| Health
@@ -66,10 +66,10 @@ flowchart LR
 
   Estimate --> Rates
   Estimate --> Rules
-  UI -->|/how-we-decide| Rules
+  UI -->|How We Decide| Rules
   UI -->|Assumptions Panel| Rates
-  ScenariosAPI -->|@neondatabase/serverless HTTP SQL| Neon
-  AiAPI -.->|Optional Server-Side HTTPS| LLM
+  ScenariosAPI -->|HTTP SQL| Neon
+  AiAPI -.->|Optional HTTPS| LLM
 ```
 
 | Component | Where it runs | Cloud model | Why this model |
@@ -170,7 +170,7 @@ Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/estimate" -Conten
 - **Health Endpoint:** https://cloudwise-psi-puce.vercel.app/health
 - **How We Decide (Rules & Rates):** https://cloudwise-psi-puce.vercel.app/how-we-decide
 - **Demo Video (2 min 58 sec, MP4):** [`docs/cloudwise-demo.mp4`](docs/cloudwise-demo.mp4) · [GitHub link](https://github.com/ansh91630/cloudwise-/blob/main/docs/cloudwise-demo.mp4) (script in [`docs/demo-script.md`](docs/demo-script.md))
-- **Architecture Diagram (Mermaid):** [`docs/architecture.mmd`](docs/architecture.mmd)
+- **Architecture Diagram (PNG & Mermaid):** [`docs/architecture.png`](docs/architecture.png) · [GitHub link](https://github.com/ansh91630/cloudwise-/blob/main/docs/architecture.png) · [`docs/architecture.mmd`](docs/architecture.mmd)
 
 ---
 
