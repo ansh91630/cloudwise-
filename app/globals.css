@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Base document colors — clean high-contrast light surface for CloudWise */
+body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}

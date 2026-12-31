@@ -1,0 +1,33 @@
+flowchart LR
+  User["Browser / Student / Evaluator"]
+
+  subgraph Vercel["Vercel Hobby (Serverless PaaS — Zero Cost, No Card)"]
+    UI["Next.js App Router UI\n/, /scenarios, /scenario/[id],\n/compare, /how-we-decide"]
+    Health["GET /health\n(force-dynamic, no-store)"]
+    Estimate["POST /api/estimate\n(Validation + Pure Calculations)"]
+    ScenariosAPI["/api/scenarios & /[id]\n(GET, POST, DELETE)"]
+    AiAPI["POST /api/parse-workload\n(Optional Bonus Helper)"]
+  end
+
+  subgraph Config["Shared Single Source of Truth"]
+    Rates["config/rates.ts\nRates & Assumption Flags"]
+    Rules["lib/rules.ts\nOrdered Decision Rules"]
+  end
+
+  Neon[("Neon Postgres\n(Serverless DBaaS Free Tier)\nscenarios table (JSONB)")]
+  LLM["Optional Free AI API\n(Groq or Gemini Studio)\nOnly if key is configured"]
+  PDF["Client-Side jsPDF\nPDF Scenario Export"]
+
+  User -->|HTTPS| UI
+  User -->|GET| Health
+  UI -->|JSON Workload| Estimate
+  UI -->|Save / Load / Compare| ScenariosAPI
+  UI -->|Optional Text| AiAPI
+  UI -->|Export| PDF
+
+  Estimate --> Rates
+  Estimate --> Rules
+  UI -->|/how-we-decide| Rules
+  UI -->|Assumptions Panel| Rates
+  ScenariosAPI -->|@neondatabase/serverless HTTP SQL| Neon
+  AiAPI -.->|Optional Server-Side HTTPS| LLM
