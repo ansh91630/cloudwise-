@@ -3,8 +3,8 @@
 ## 1. Project Overview
 
 - **Project name:** CloudWise
-- **Student name:** `<Your Full Name>`
-- **Roll number:** `<Your Roll Number>`
+- **Student name:** Ansh
+- **Roll number:** `2500320100219`
 - **Problem statement:** Problem 2 — Cloud Service-Model and Cost Advisor
 - **Summary (≤ 15 words):** Stateless advisor comparing cloud service models, hourly elasticity, SLA breaches, and monthly deployment costs.
 
@@ -165,9 +165,9 @@ Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/estimate" -Conten
 
 ## 7. Important Links
 
-- **Public GitHub Repository:** `<paste your public GitHub URL>`
-- **Live Vercel Deployment:** `<paste your https://<app>.vercel.app URL>`
-- **Health Endpoint:** `<paste your https://<app>.vercel.app/health URL>`
+- **Public GitHub Repository:** https://github.com/ansh91630/cloudwise-
+- **Live Vercel Deployment:** https://cloudwise-psi-puce.vercel.app
+- **Health Endpoint:** https://cloudwise-psi-puce.vercel.app/health
 - **Demo Video (2–3 min):** `<paste your demo video link>` (script in [`docs/demo-script.md`](docs/demo-script.md))
 - **Architecture Diagram (Mermaid):** [`docs/architecture.mmd`](docs/architecture.mmd)
 
