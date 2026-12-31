@@ -1,0 +1,2 @@
+# Keep demo video binary out of Vercel serverless bundle (hosted in GitHub repo)
+docs/cloudwise-demo.mp4

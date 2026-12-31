@@ -168,7 +168,8 @@ Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/estimate" -Conten
 - **Public GitHub Repository:** https://github.com/ansh91630/cloudwise-
 - **Live Vercel Deployment:** https://cloudwise-psi-puce.vercel.app
 - **Health Endpoint:** https://cloudwise-psi-puce.vercel.app/health
-- **Demo Video (2–3 min):** `<paste your demo video link>` (script in [`docs/demo-script.md`](docs/demo-script.md))
+- **How We Decide (Rules & Rates):** https://cloudwise-psi-puce.vercel.app/how-we-decide
+- **Demo Video (2 min 58 sec, MP4):** [`docs/cloudwise-demo.mp4`](docs/cloudwise-demo.mp4) · [GitHub link](https://github.com/ansh91630/cloudwise-/blob/main/docs/cloudwise-demo.mp4) (script in [`docs/demo-script.md`](docs/demo-script.md))
 - **Architecture Diagram (Mermaid):** [`docs/architecture.mmd`](docs/architecture.mmd)
 
 ---
